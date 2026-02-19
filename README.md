@@ -17,6 +17,7 @@
 - [Configuration](#configuration)
 - [Web server (UAT only)](#web-server-uat-only)
 - [Security](#security)
+- [Credits](#credits)
 - [License](#license)
 
 ---
@@ -66,7 +67,7 @@ sequenceDiagram
         alt Cache hit
             UAT-->>User: 200 + file (from cache)
         else Cache miss
-            UAT->>PROD: GET /local/stagefileproxy/fetch.php/path<br/>Header: X-Stage-File-Proxy: &lt;secret&gt;
+            UAT->>PROD: GET fetch.php/path + X-Stage-File-Proxy header
             PROD->>PROD: role = source? secret OK? IP allowed?
             alt Valid
                 PROD->>PROD: get_file_storage() → send_stored_file()
@@ -181,6 +182,12 @@ Adjust paths if your Totara root is in a subdirectory (e.g. `/totara/`).
 - On PROD, set **allowed_ips** to your UAT server’s outbound IP(s) when possible.
 - Use **HTTPS** for `origin` and all traffic between UAT and PROD.
 - **Do not** enable the consumer role on production; use this only for UAT/DEV/staging.
+
+---
+
+## Credits
+
+**Marco Guidetti** (Synapsys NZ)
 
 ---
 
